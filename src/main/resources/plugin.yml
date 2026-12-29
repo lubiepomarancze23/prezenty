@@ -1,0 +1,14 @@
+name: Prezenty
+version: '1.0'
+main: pl.prezenty.PrezentyPlugin
+api-version: '1.21'
+description: Swiateczne prezenty z losowaniem
+commands:
+  prezent:
+    description: Menu prezentow i rozdawanie
+    usage: "/prezent  |  /prezent daj <gracz|*> <1-3> [ilosc]"
+permissions:
+  prezenty.admin:
+    default: op
+  prezenty.otwieraj:
+    default: true
