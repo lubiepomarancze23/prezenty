@@ -185,6 +185,9 @@ public final class Magazyn {
                 Component.empty(),
                 linia("\u25b6 Kliknij PPM na ziemi, aby otworzy\u0107", TextColor.color(0xFFD166))));
         meta.setEnchantmentGlintOverride(true);
+        // modele 3D z paczki zasobow; wlasny wyglad z GUI (inny przedmiot) zostaje bez zmian
+        Material domyslny = poziom == 1 ? Material.OAK_TRAPDOOR : poziom == 2 ? Material.TRAPPED_CHEST : Material.ENDER_CHEST;
+        if (item.getType() == domyslny) meta.setItemModel(new NamespacedKey("prezenty", "prezent_" + poziom));
         meta.getPersistentDataContainer().set(klucz, PersistentDataType.INTEGER, poziom);
         item.setItemMeta(meta);
         return item;
