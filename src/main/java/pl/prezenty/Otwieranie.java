@@ -260,8 +260,7 @@ public final class Otwieranie implements Listener {
             losowany.setItemStack(wygrana);
             plynnie(losowany, forma(1.8f, 0), 8);
             plynnie(pudelko, forma(0.01f, 0), 8);
-            napis.text(Magazyn.gradient("\u2726 WYGRANA \u2726", 0xFFD700, 0xFF6B6B)
-                    .appendNewline().append(opis(wygrana)));
+            napis.text(opis(wygrana));
 
             World swiat = ziemia.getWorld();
             swiat.spawnParticle(Particle.TOTEM_OF_UNDYING, punkt(1.2), 60, 0.3, 0.3, 0.3, 0.4);

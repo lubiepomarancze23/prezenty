@@ -69,7 +69,9 @@ public final class Magazyn {
         }
         for (int p = 1; p <= POZIOMY; p++) {
             ItemStack wyglad = yml.getItemStack(p + ".wyglad");
-            if (wyglad != null) wyglady.put(p, wyglad);
+            // stary domyslny wyglad poziomu 1 (skrzynka) zastepuje trapdoor
+            boolean staraSkrzynka = p == 1 && wyglad != null && wyglad.getType() == Material.CHEST;
+            if (wyglad != null && !staraSkrzynka) wyglady.put(p, wyglad);
             if (!yml.contains(p + ".drop")) continue;
             List<Wpis> lista = new ArrayList<>();
             for (Map<?, ?> m : yml.getMapList(p + ".drop")) {
@@ -106,7 +108,7 @@ public final class Magazyn {
     }
 
     private void domyslne() {
-        wyglady.put(1, new ItemStack(Material.CHEST));
+        wyglady.put(1, new ItemStack(Material.OAK_TRAPDOOR));
         wyglady.put(2, new ItemStack(Material.TRAPPED_CHEST));
         wyglady.put(3, new ItemStack(Material.ENDER_CHEST));
         dropy.put(1, new ArrayList<>(List.of(
@@ -166,8 +168,9 @@ public final class Magazyn {
     }
 
     static Component nazwa(int poziom) {
-        return gradient("Prezent ", 0xFF4D4D, 0xFFB3B3).decorate(TextDecoration.BOLD)
-                .append(Component.text("\u2605 " + poziom, NamedTextColor.YELLOW));
+        return gradient("Prezent ", 0x55CCFF, 0xAAEEFF).decorate(TextDecoration.BOLD)
+                .append(linia("\u2605".repeat(poziom), NamedTextColor.YELLOW))
+                .append(linia("\u2606".repeat(POZIOMY - poziom), NamedTextColor.DARK_GRAY));
     }
 
     ItemStack prezent(int poziom, int ilosc) {
@@ -180,9 +183,6 @@ public final class Magazyn {
                 gradient("Jest to \u015bwi\u0105teczny prezent", 0x7CFC9A, 0x55FFFF),
                 gradient("zdobyty z mini eventu \u015bwi\u0105tecznego", 0x55FFFF, 0xC79BFF),
                 Component.empty(),
-                linia("Poziom: ", NamedTextColor.GRAY)
-                        .append(linia("\u2605".repeat(poziom), NamedTextColor.YELLOW))
-                        .append(linia("\u2606".repeat(POZIOMY - poziom), NamedTextColor.DARK_GRAY)),
                 linia("\u25b6 Kliknij PPM na ziemi, aby otworzy\u0107", TextColor.color(0xFFD166))));
         meta.setEnchantmentGlintOverride(true);
         meta.getPersistentDataContainer().set(klucz, PersistentDataType.INTEGER, poziom);
